@@ -13,7 +13,7 @@ The Shunting Yard algorithm rearranges a problem in Infix Notation into somethin
 The algorithm has dependencies. These must be present for the algorithm to run. Thankfully, these dependencies are super easy to add:
 * an operator stack to temporarily store operators (an Array)
 * an output queue to store all numbers and operators after rearranging is completed (an Array)
-* an Array to help evaluate the expression after the algorithm converts it
+* an 'answers' Array to help evaluate the expression after the algorithm converts it
 
 ### The process is as follows:
 Loop through each token (numbers, operators, whitespace, etc.)
@@ -51,7 +51,45 @@ Step | Token in Question | Output Queue  | Operator Stack | Action Taken
 12   | 2                 | 7 2 4 3 * 8 2 | + ^ ( - [ /    | Append 2 to output queue
 13   | ]                 | 7 2 4 3 * 8 2 / | + ^ ( -      | Starting from the last index, relocate all operators from operator stack and append them to output queue until "[" is met. Discard "["
 14   | )                 | 7 2 4 3 * 8 2 / - | + ^        | Starting from the last index, relocate all operators from operator stack and append them to output queue until "(" is met. Discard "("
-15   | *no more tokens*  | 7 2 4 3 * 8 2 / - + ^ |        | No more tokens available. Relocate all operators from operator stack and append them to output queue
+15   | *no more tokens*  | 7 2 4 3 * 8 2 / - ^ + |        | No more tokens available. Starting from the last index, relocate all operators from operator stack and append them to output queue
 
-### *7+2^(4\*3-[8/2])* in postfix notation is *7 2 4 3 \* 8 2 / - + ^*.
+### 7+2^(4*3-[8/2]) in postfix notation is *7 2 4 3 \* 8 2 / - ^ +*.
 
+## Solving the Expression
+Humans would solve the expression above in Infix Notation like so:
+
+### 7+2^(4*3-[8/2])
+Step | Action to Take | New Expression 
+---- | -------------- | --------------
+1    | [8/2]          | 7+2^(4*3-[4])
+2    | 4*3            | 7+2^(12-[4])
+3    | (12-[4])       | 7+2^(8)
+4    | 2^(8)          | 7+256
+5    | 7+256          | 263
+
+However, computers can't be programmed to do Infix Notation that easily. After applying the Shunting Yard algorithm, the computer will take the resulting postfix expression and solve it in this manner:
+
+Loop through all tokens in the output queue:
+1. If the token is a number, append it to answers
+2. If the token is an operator or function, remove the last two numbers in 'answers,' apply the operator to those values, and append the resulting value to 'answers.'  
+   Extra lines of code are necessary to accommodate unary operators and functions that do not take in two values (like cos()).
+
+Once the loop is complete, there should only be one remaining number in 'answers,' which is the answer to the expression in question. If not, an error has occurred somewhere.
+
+Remember, here is the expression the computer is trying to solve:
+### 7 2 4 3 * 8 2 / - ^ +
+Step | Token | Answer/s       | Action Taken
+---- | ----- | -------------- | ------------
+1    | 7     | 7              | Append 7 to answers
+2    | 2     | 7 2            | Append 2 to answers
+3    | 4     | 7 2 4          | Append 4 to answers
+4    | 3     | 7 2 4 3        | Append 3 to answers
+5    | *     | 7 2 12         | Remove 4 and 3 from answers. Apply "*" to 4 and 3 (4*3=12) and append the result into answers.
+6    | 8     | 7 2 12 8       | Append 8 to answers
+7    | 2     | 7 2 12 8 2     | Append 2 to answers
+8    | /     | 7 2 12 4       | Remove 8 and 2 from answers. Apply "/" to 8 and 2 (8/2=4) and append the result into answers.
+9    | -     | 7 2 8          | Remove 12 and 4 from answers. Apply "*" to 12 and 4 (12-4=8) and append the result into answers.
+10   | ^     | 7 256          | Remove 2 and 8 from answers. Apply "^" to 2 and 8 (2^8=256) and append the result into answers.
+11   | +     | 263            | Remove 7 and 256 from answers. Apply "+" to 7 and 256 (7+256=263) and append the result into answers.
+
+Both expressions were written and solved in different ways, but they both equal 263. However, the second way, after applying the Shunting Yard Algorithm, can be solved more easily with code.
