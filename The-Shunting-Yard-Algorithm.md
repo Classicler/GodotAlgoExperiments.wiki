@@ -48,10 +48,10 @@ Step | Token in Question | Output Queue  | Operator Stack | Action Taken
 10   | [                 | 7 2 4 3 *     | + ^ ( - [      | Append "[" to operator stack
 11   | 8                 | 7 2 4 3 * 8   | + ^ ( - [      | Append 8 to output queue
 12   | /                 | 7 2 4 3 * 8   | + ^ ( - [ /    | Because "[" is the last element in the operator stack, append "/" to  operator stack
-12   | 2                 | 7 2 4 3 * 8 2 | + ^ ( - [ /    | Append *F* to output queue
+12   | 2                 | 7 2 4 3 * 8 2 | + ^ ( - [ /    | Append 2 to output queue
 13   | ]                 | 7 2 4 3 * 8 2 / | + ^ ( -      | Starting from the last index, relocate all operators from operator stack and append them to output queue until "[" is met. Discard "["
 14   | )                 | 7 2 4 3 * 8 2 / - | + ^        | Starting from the last index, relocate all operators from operator stack and append them to output queue until "(" is met. Discard "("
 15   | *no more tokens*  | 7 2 4 3 * 8 2 / - + ^ |        | No more tokens available. Relocate all operators from operator stack and append them to output queue
 
-### *7+2^(4\*3-[8/2])*
+### *7+2^(4\*3-[8/2])* in postfix notation is *7 2 4 3 \* 8 2 / - + ^*.
 
