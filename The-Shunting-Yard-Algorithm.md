@@ -1,35 +1,47 @@
 # Humans use a certain syntax called _Infix Notation_ when solving math problems. It is much more difficult to make a computer solve a math problem this way, however.
 
-The Shunting Yard algorithm was invented by Edsger Dijkstra. Its purpose is to make it easier for computer to evaluate expressions by converting an expression from Infix Notation to either Postfix Notation or an Abstract Syntax Tree (our version converts to Postfix Notation).
+The Shunting Yard algorithm was invented by Edsger Dijkstra. Its purpose is to make it easier for a computer to evaluate expressions by converting an expression from Infix Notation to either Postfix Notation or an Abstract Syntax Tree (our version converts to Postfix Notation).
 
-When using Infix Notation, the operators go in between its operands. This is the standard notation used by humans to read and write math problems. It is difficult to say the same for a computer, however.
+When using Infix Notation, the operators go in between their operands. This is the standard notation used by humans to read and write math problems. It is difficult to say the same for a computer, however.
 
-The Shunting Yard algorithm rearranges a problem in Infix Notation into something more easily programmable.
+The Shunting Yard algorithm rearranges a problem in Infix Notation into something more easily solvable by a computer: Postfix Notation
 
+### Infix vs. Postfix
+
+In Infix Notation, operators are written between their operands:
+
+`8 * 9 + 6`
+
+In Postfix Notation, operators are written after their operands (i.e. the second operand and operator switch their position from Infix Notation:
+
+`8 9 * 6 +`
+
+More details on how Postfix Notation is solved below
 ## Process
 
 **The job of the Shunting Yard algorithm is to convert an expression written in Infix Notation to another notation that is easier to read. In this case, we will convert Infix Notation to Postfix Notation**
 
 The algorithm has dependencies. These must be present for the algorithm to run. Thankfully, these dependencies are super easy to add:
 * an operator stack to temporarily store operators (an Array)
-* an output queue to store all numbers and operators after rearranging is completed (an Array)
-* an 'answers' Array to help evaluate the expression after the algorithm converts it
+* an output queue to store all numbers and operators after rearranging is completed (also an Array)
+* an 'answers' Array to help evaluate the expression after the algorithm converts it (also an Array)
 
 ### The process is as follows:
 Loop through each token (numbers, operators, whitespace, etc.)
 **Loop:**
-1. Of course, ignore whitespace.
-2. If the token is a number, immediately push it to the output queue. Support for multi-digit numbers and decimal numbers require extra lines of code.
-3. If the token is or represents a mathematical function, immediately push it to the operator stack. There are many mathematical functions out there, and therefore extra lines of code may be necessary to accommodate these functions.
-3. If the token is an operator that is NOT a grouping element (parentheses, brackets):  
-   a. Relocate the last operator in the operator stack to the output queue **while** it is not a parenthesis and has greater precedence than the current token in question (which has already been proven to be an operator) according to the Order of Operations. Continue doing this until the last operator in the operator stack no longer complies with the conditions listed above.  
-   b. After the loop above has completed, finally push the current token into the operator stack.  
-   NOTE: Support for unary operators require extra lines of code.  
-4. If the token is a left grouping element ("(" or "["), immediately push it to the operator stack. 
-5. If the token is a right grouping element (")" or "]"), relocate the operator or function in the last index of the operator stack. Continue doing this until the token's left grouping element is met. Then, discard that grouping element once encountered. If the other element of the grouping pair is not found, a grouping pair may be mismatched.
+1. Of course, ignore whitespace. In our version of the algorithm, the program removes whitespace completely so it does not have to be bothered with later.
+2. There are some notation errors in equations that can happen like an incomplete pair of parentheses. If these notation error occur, let the user know of the error and have them try typing the expression again. If no errors are found, the system can move on.
+3. If the token is a digit, go through the characters following it in case that digit is part of a multiple-digit number. After finding the rest of the digits of the number, append the entire number into the `output_queue`
+3. If the token is or represents a mathematical function like a trigonometric function, immediately push it to the operator stack. There are many mathematical functions out there, and therefore extra lines of code may be necessary to accommodate these functions, especially for functions that are defined in text using multiple letters like sin(), cos(), and tan().
+4. If the token is an operator that is NOT a grouping element (parentheses, brackets):  
+   a. Relocate the last operator in the operator stack to the output queue **while** it is not a parenthesis and has greater precedence than the current token in question (which has already been proven to be an operator) according to the Order of Operations. Continue doing this until the last operator in the operator stack no longer complies with the conditions listed above.
+5. After the loop above has completed, finally push the current token into the operator stack.  
+NOTE: Support for unary operators require extra lines of code.  
+6. If the token is a left grouping element ("(" or "["), immediately push it to the operator stack. The possible error of a missing right counterpart should have already been resolved in step 2, so no need to worry about that here.
+8. If the token is a right grouping element (")" or "]"), relocate the operator or function in the last index of the operator stack. Continue doing this until the token's left grouping element is met. Then, discard that grouping element once encountered. If the other element of the grouping pair is not found, a grouping pair may be mismatched.
 
 **When the Loop ends (in other words, if all tokens in the inputted expression have been read):**
-1. If the operator stack is still not empty, relocate all operators from the operator stack to the output queue, starting from the highest index.
+9. If the operator stack is still not empty, relocate all operators from the operator stack to the output queue, starting from the highest index (the back)
 
 ## Example
 ### 7+2^(4*3-[8/2])
