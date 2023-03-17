@@ -1,5 +1,11 @@
 # Humans use a certain syntax called _Infix Notation_ when solving math problems. It is much more difficult to make a computer solve a math problem this way, however.
 
+## Contents:
+* Infix vs. Postfix
+* Process
+* Solving the Expression
+* _How to Use in our Project_
+
 The Shunting Yard algorithm was invented by Edsger Dijkstra. Its purpose is to make it easier for a computer to evaluate expressions by converting an expression from Infix Notation to either Postfix Notation or an Abstract Syntax Tree (our version converts to Postfix Notation).
 
 When using Infix Notation, the operators go in between their operands. This is the standard notation used by humans to read and write math problems. It is difficult to say the same for a computer, however.
@@ -105,3 +111,17 @@ Step | Token | Answer/s       | Action Taken
 11   | +     | 263            | Remove 7 and 256 from answers. Apply "+" to 7 and 256 (7+256=263) and append the result into answers.
 
 Both expressions were written and solved in different ways, but they both equal 263. However, the second way, after applying the Shunting Yard Algorithm, can be solved more easily with code.
+
+## Using the Algorithm in Our Project
+1. After downloading the project files and opening the project in Godot, open `Algorithms/Shunting Yard Algorithm.tscn`
+2. Run the project scene
+3. Type an expression and see it solved!
+
+### What is Currently supported in the Latest Version of Our Shunting Yard Algorithm?
+* Addition, Subtraction, Multiplication, Division
+* Exponents
+* Parentheses and Brackets for grouping
+* Unary operator `-` (makes numbers negative)
+* Follows Order of Operations
+
+More to come in future versions of the algorithm!
