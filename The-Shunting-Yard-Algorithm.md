@@ -1,4 +1,4 @@
-# Humans use a certain syntax called _Infix Notation_ when solving math problems. It is much more difficult to make a computer solve a math problem this way, however.
+# Humans use a certain syntax called _Infix Notation_ when solving math problems. It's difficult to make a computer solve a math problem this way, however.
 
 ## Contents:
 * Infix vs. Postfix
